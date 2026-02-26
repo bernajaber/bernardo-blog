@@ -1,10 +1,19 @@
 {
-  "currentPhase": "plan",
+  "currentPhase": "init",
   "feature": {
-    "id": "personal-blog",
-    "name": "Personal Blog — Product Philosophies",
-    "reviewDepth": "simple",
-    "branch": "feature/personal-blog"
+    "id": "",
+    "name": "",
+    "branch": "",
+    "reviewDepth": "simple"
   },
-  "failureCount": 0
+  "gates": {
+    "specApproved": false,
+    "buildApproved": false,
+    "validationApproved": false
+  },
+  "phaseHistory": [],
+  "iterationCount": 0,
+  "failureCount": 0,
+  "feedback": [],
+  "version": "0.1.0"
 }
