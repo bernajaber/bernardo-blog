@@ -1,7 +1,81 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostList from '@/components/PostList.astro';
+import { readingTime, formatArticleDate } from '@/utils/readingTime';
+
+// Fetch all non-draft posts, sorted newest first
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const latestPost = allPosts[0] ?? null;
+
+// Collect all unique tags
+const allTags = [...new Set(allPosts.flatMap((p) => p.data.tags))].sort();
 ---
 
 <BaseLayout>
-  <p>Coming soon.</p>
+  <!-- ── Latest ──────────────────────────────────── -->
+  <section class="home-section">
+    <div class="home-section-label">Latest</div>
+
+    {latestPost ? (
+      <a href={`/blog/${latestPost.slug}`} class="latest-post">
+        <div class="latest-post-title">{latestPost.data.title}</div>
+        <div class="latest-post-meta">
+          {formatArticleDate(latestPost.data.date)} &middot; {readingTime(latestPost.body)}
+        </div>
+        {latestPost.data.description && (
+          <div class="latest-post-excerpt">{latestPost.data.description}</div>
+        )}
+      </a>
+    ) : (
+      <p class="empty-state">No posts yet.</p>
+    )}
+  </section>
+
+  <hr />
+
+  <!-- ── Topics ─────────────────────────────────── -->
+  <section class="home-section">
+    <div class="home-section-label">Topics</div>
+
+    {allTags.length > 0 ? (
+      <div class="topics-list">
+        {allTags.map((tag, i) => (
+          <>
+            <a href={`/topics/${tag}`}>{tag}</a>{i < allTags.length - 1 ? ', ' : ''}
+          </>
+        ))}
+      </div>
+    ) : (
+      <p class="empty-state">No topics yet.</p>
+    )}
+  </section>
+
+  <hr />
+
+  <!-- ── Writing ────────────────────────────────── -->
+  <section class="home-section">
+    <div class="home-section-label">Writing</div>
+
+    {allPosts.length > 0 ? (
+      <ul class="writing-list">
+        {allPosts.map((post) => (
+          <PostList
+            title={post.data.title}
+            slug={post.slug}
+            date={post.data.date}
+          />
+        ))}
+      </ul>
+    ) : (
+      <p class="empty-state">No posts yet.</p>
+    )}
+  </section>
+
+  <!-- ── Subscribe row ──────────────────────────── -->
+  <div class="subscribe-row">
+    Follow via <a href="/feed.xml">RSS</a>
+  </div>
 </BaseLayout>
