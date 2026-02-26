@@ -1,0 +1,9 @@
+[
+  { "id": "home-page", "name": "Home page with Latest, Topics, and Writing sections", "passes": false },
+  { "id": "article-page", "name": "Article page with title, date, reading time, and Markdown content", "passes": false },
+  { "id": "topics-filter", "name": "Topics/tags filter page", "passes": false },
+  { "id": "about-page", "name": "About page with personal bio", "passes": false },
+  { "id": "dark-light-mode", "name": "Dark/light mode toggle with localStorage persistence", "passes": false },
+  { "id": "rss-feed", "name": "RSS feed (feed.xml)", "passes": false },
+  { "id": "mobile-responsive", "name": "Mobile-responsive layout (375px+)", "passes": false }
+]

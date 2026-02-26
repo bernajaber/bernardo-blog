@@ -1,0 +1,18 @@
+---
+import { SITE } from '@/config';
+---
+
+<nav class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">{SITE.name}</a>
+      <ul class="nav-links">
+        <li><a href="/about">About</a></li>
+        <li>
+          <!-- Theme toggle injected by ThemeToggle.astro -->
+          <slot name="theme-toggle" />
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
