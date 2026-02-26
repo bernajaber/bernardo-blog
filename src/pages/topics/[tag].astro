@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostList from '@/components/PostList.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+
+  // Collect unique tags
+  const uniqueTags = [...new Set(posts.flatMap((p) => p.data.tags))];
+
+  return uniqueTags.map((tag) => {
+    const filtered = posts
+      .filter((p) => p.data.tags.includes(tag))
+      .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+    return {
+      params: { tag },
+      props: { tag, posts: filtered },
+    };
+  });
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout title={tag}>
+  <header class="page-header">
+    <h1 class="page-title">{tag}</h1>
+    <p class="page-subtitle">
+      {posts.length} {posts.length === 1 ? 'post' : 'posts'} &middot;
+      <a href="/">← All writing</a>
+    </p>
+  </header>
+
+  <ul class="writing-list">
+    {posts.map((post) => (
+      <PostList title={post.data.title} slug={post.slug} date={post.data.date} />
+    ))}
+  </ul>
+</BaseLayout>
