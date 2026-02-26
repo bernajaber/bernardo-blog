@@ -128,6 +128,18 @@ a {
 }
 a:hover { text-decoration: underline; }
 
+/* Keyboard focus indicator — visible for keyboard nav, hidden for mouse */
+:focus-visible {
+  outline: 2px solid var(--cy);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Remove default outline for mouse/touch — keep for keyboard only */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
 strong { font-weight: 700; color: var(--tx); }
 em { font-style: italic; }
 
@@ -334,12 +346,17 @@ img {
   min-width: 7ch;
 }
 
-.writing-item-title {
+/* Title IS the link in PostList */
+a.writing-item-title {
   font-size: 0.9375rem;
   color: var(--tx-2);
   transition: color 150ms ease;
 }
-.writing-item:hover .writing-item-title { color: var(--cy); }
+a.writing-item-title:hover {
+  color: var(--cy);
+  text-decoration: none;
+}
+.writing-item:hover a.writing-item-title { color: var(--cy); }
 
 /* Empty state */
 .empty-state {
