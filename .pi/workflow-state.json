@@ -1,5 +1,10 @@
 {
-  "currentPhase": "init",
-  "feature": null,
+  "currentPhase": "plan",
+  "feature": {
+    "id": "personal-blog",
+    "name": "Personal Blog — Product Philosophies",
+    "reviewDepth": "simple",
+    "branch": "feature/personal-blog"
+  },
   "failureCount": 0
 }

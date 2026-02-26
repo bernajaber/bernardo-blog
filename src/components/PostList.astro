@@ -1,0 +1,17 @@
+---
+import { formatListDate } from '@/utils/readingTime';
+
+interface Props {
+  title: string;
+  slug: string;
+  date: Date;
+}
+
+const { title, slug, date } = Astro.props;
+const dateLabel = formatListDate(date);
+---
+
+<li class="writing-item">
+  <span class="writing-item-date">{dateLabel}</span>
+  <a href={`/blog/${slug}`} class="writing-item-title">{title}</a>
+</li>

@@ -1,0 +1,16 @@
+---
+import ThemeToggle from '@/components/ThemeToggle.astro';
+import { SITE } from '@/config';
+---
+
+<nav class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">{SITE.name}</a>
+      <ul class="nav-links">
+        <li><a href="/about">About</a></li>
+        <li><ThemeToggle /></li>
+      </ul>
+    </div>
+  </div>
+</nav>
