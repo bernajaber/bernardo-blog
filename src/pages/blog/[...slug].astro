@@ -1,0 +1,49 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { readingTime, formatArticleDate } from '@/utils/readingTime';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+type Props = { post: CollectionEntry<'blog'> };
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+
+const { title, date, tags, description } = post.data;
+const articleDate = formatArticleDate(date);
+const timeToRead = readingTime(post.body);
+---
+
+<BaseLayout title={title} description={description}>
+  <article>
+    <header class="article-header">
+      <h1 class="article-title">{title}</h1>
+      <div class="article-meta">{articleDate} &middot; {timeToRead}</div>
+    </header>
+
+    <div class="article-body">
+      <Content />
+    </div>
+
+    {tags.length > 0 && (
+      <div class="article-tags" style="margin-top: 2rem; font-size: 0.875rem; color: var(--tx-3);">
+        {tags.map((tag, i) => (
+          <>
+            <a href={`/topics/${tag}`} style="color: var(--tx-3);">{tag}</a>{i < tags.length - 1 ? ', ' : ''}
+          </>
+        ))}
+      </div>
+    )}
+
+    <footer class="article-footer">
+      <a href="/">&larr; All writing</a>
+    </footer>
+  </article>
+</BaseLayout>
