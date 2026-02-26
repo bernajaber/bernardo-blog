@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config';
+
+const { author, social } = SITE;
+
+const socialLinks = [
+  { label: 'RSS', href: '/feed.xml', show: true },
+  { label: 'Twitter / X', href: `https://twitter.com/${social.twitter}`, show: !!social.twitter },
+  { label: 'GitHub', href: `https://github.com/${social.github}`, show: !!social.github },
+  { label: 'LinkedIn', href: `https://linkedin.com/in/${social.linkedin}`, show: !!social.linkedin },
+  { label: 'Email', href: `mailto:${social.email}`, show: !!social.email },
+].filter((l) => l.show);
+---
+
+<BaseLayout title="About">
+  <div class="about-body">
+    <h1 style="margin-bottom: 1.25rem;">{author.name}</h1>
+    <p>{author.bio}</p>
+  </div>
+
+  <div class="about-links">
+    <h2>Elsewhere</h2>
+    <ul>
+      {socialLinks.map((link) => (
+        <li>
+          <a href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div style="margin-top: 3rem;">
+    <a href="/">← All writing</a>
+  </div>
+</BaseLayout>
